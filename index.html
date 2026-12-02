@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Happy Birthday Azza</title>
+<title>Joyeux anniversaire Azza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -69,6 +69,13 @@
 
   .balloon{position:fixed;bottom:-80px;font-size:38px;z-index:40;pointer-events:none;animation:rise linear forwards}
   @keyframes rise{to{transform:translateY(-120vh) rotate(15deg);opacity:.9}}
+
+  .lang{position:fixed;top:14px;right:14px;z-index:70;display:flex;gap:4px;padding:4px;border-radius:999px;
+    background:#ffffffd9;backdrop-filter:blur(6px);box-shadow:0 6px 20px #e0476b2e}
+  .lang button{border:0;background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;
+    font-size:13px;font-weight:600;letter-spacing:.06em;font-family:inherit;transition:background .2s,color .2s}
+  .lang button[aria-pressed="true"]{background:var(--rose);color:#fff}
+  .lang button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -76,43 +83,48 @@
 <canvas id="confetti"></canvas>
 
 <!-- SITE -->
+<div class="lang" role="group" aria-label="Langue / Language">
+  <button type="button" id="langFr" aria-pressed="true">FR</button>
+  <button type="button" id="langEn" aria-pressed="false">EN</button>
+</div>
+
 <main id="site">
   <section class="hero">
     <div class="arabic">عيد ميلاد سعيد</div>
-    <h1>Happy <em>Birthday</em></h1>
+    <h1 data-i18n="h1">Joyeux <em>Anniversaire</em></h1>
     <div class="name">Azza Bourogaa</div>
     <div class="photo-wrap"><img src="azza.jpg" alt="Azza"></div>
-    <button class="btn" id="partyBtn">Let's celebrate 🎉</button>
-    <div class="scroll-hint">scroll down ↓</div>
+    <button class="btn" id="partyBtn" data-i18n="party">Fêtons ça 🎉</button>
+    <div class="scroll-hint" data-i18n="scroll">faites défiler ↓</div>
   </section>
 
   <section class="reveal">
-    <h2 class="title">For the best Aunt ever 💖</h2>
+    <h2 class="title" data-i18n="t1">Pour la meilleure des tantes 💖</h2>
     <div class="card">
-      <p>3amti Azza, today is all about you.</p>
-      <p style="margin-top:12px">Thank you for your smile, your kindness and the warmth you bring to our family everywhere you go. You make every moment lighter and every gathering happier.</p>
-      <p style="margin-top:12px">May this new year bring you health, peace, joy and everything your heart wishes for.</p>
+      <p data-i18n="p1">Ma chère tante Azza, aujourd'hui c'est ta journée.</p>
+      <p style="margin-top:12px" data-i18n="p2">Merci pour ton sourire, ta gentillesse et la chaleur que tu apportes à notre famille partout où tu vas. Tu rends chaque moment plus léger et chaque réunion plus joyeuse.</p>
+      <p style="margin-top:12px" data-i18n="p3">Que cette nouvelle année t'apporte la santé, la paix, la joie et tout ce que ton cœur désire.</p>
       <p style="margin-top:16px;font-family:'Amiri',serif;font-size:22px;color:var(--rose)">عقبال مية سنة يا عمتي الغالية 🌹</p>
     </div>
   </section>
 
   <section class="reveal">
-    <h2 class="title">My wishes for you</h2>
+    <h2 class="title" data-i18n="t2">Mes vœux pour toi</h2>
     <div class="wishes">
-      <div class="wish"><div class="ico">🌸</div><h3>Happiness</h3><p>A year full of laughter, beautiful surprises and happy days.</p></div>
-      <div class="wish"><div class="ico">🍀</div><h3>Health</h3><p>Strength and well-being for you and everyone you love.</p></div>
-      <div class="wish"><div class="ico">✨</div><h3>Success</h3><p>May every goal you set turn into something wonderful.</p></div>
-      <div class="wish"><div class="ico">🕊️</div><h3>Peace</h3><p>A calm heart, a peaceful home and moments to treasure.</p></div>
+      <div class="wish"><div class="ico">🌸</div><h3 data-i18n="w1h">Bonheur</h3><p data-i18n="w1p">Une année pleine de rires, de belles surprises et de jours heureux.</p></div>
+      <div class="wish"><div class="ico">🍀</div><h3 data-i18n="w2h">Santé</h3><p data-i18n="w2p">De la force et du bien-être pour toi et pour tous ceux que tu aimes.</p></div>
+      <div class="wish"><div class="ico">✨</div><h3 data-i18n="w3h">Réussite</h3><p data-i18n="w3p">Que chaque objectif que tu te fixes devienne quelque chose de merveilleux.</p></div>
+      <div class="wish"><div class="ico">🕊️</div><h3 data-i18n="w4h">Paix</h3><p data-i18n="w4p">Un cœur calme, une maison paisible et des moments à chérir.</p></div>
     </div>
   </section>
 
   <section class="reveal">
-    <h2 class="title">Make a wish 🎂</h2>
+    <h2 class="title" data-i18n="t3">Fais un vœu 🎂</h2>
     <div class="cake" id="cake">🎂</div>
-    <div id="cakeMsg">Tap the cake</div>
+    <div id="cakeMsg" data-i18n="tap">Touche le gâteau</div>
   </section>
 
-  <footer>Made with love 💗 for Azza Bourogaa<br>Barcha barcha mabrouk 3amti!</footer>
+  <footer data-i18n="foot">Fait avec amour 💗 pour Azza Bourogaa<br>Barcha barcha mabrouk 3amti !</footer>
 </main>
 
 <script>
@@ -164,10 +176,13 @@ document.getElementById("partyBtn").addEventListener("click",e=>{
   burst(180,e.clientX,e.clientY); balloons(12);
 });
 
-const msgs=["Make a wish... 🌟","Blow! 🌬️","Wish granted! 💖","Barcha barcha mabrouk 3amti! 🎉","May all your dreams come true ✨","Love you 3amti Azza 🌹"];
+const MSGS={
+  fr:["Fais un vœu... 🌟","Souffle ! 🌬️","Vœu exaucé ! 💖","Barcha barcha mabrouk 3amti ! 🎉","Que tous tes rêves se réalisent ✨","Je t'aime 3amti Azza 🌹"],
+  en:["Make a wish... 🌟","Blow! 🌬️","Wish granted! 💖","Barcha barcha mabrouk 3amti! 🎉","May all your dreams come true ✨","Love you 3amti Azza 🌹"]
+};
 let mi=0;
 document.getElementById("cake").addEventListener("click",e=>{
-  document.getElementById("cakeMsg").textContent=msgs[mi++%msgs.length];
+  document.getElementById("cakeMsg").textContent=MSGS[lang][mi++%MSGS[lang].length];
   burst(90,e.clientX,e.clientY);
 });
 
@@ -179,6 +194,41 @@ function observe(){
 
 observe();
 setTimeout(()=>{ burst(160); balloons(10); }, 400);
+
+/* ---------------- language (always opens in French) ---------------- */
+const I18N={
+  fr:{h1:"Joyeux <em>Anniversaire</em>",party:"Fêtons ça 🎉",scroll:"faites défiler ↓",t1:"Pour la meilleure des tantes 💖",
+    p1:"Ma chère tante Azza, aujourd'hui c'est ta journée.",
+    p2:"Merci pour ton sourire, ta gentillesse et la chaleur que tu apportes à notre famille partout où tu vas. Tu rends chaque moment plus léger et chaque réunion plus joyeuse.",
+    p3:"Que cette nouvelle année t'apporte la santé, la paix, la joie et tout ce que ton cœur désire.",
+    t2:"Mes vœux pour toi",w1h:"Bonheur",w1p:"Une année pleine de rires, de belles surprises et de jours heureux.",
+    w2h:"Santé",w2p:"De la force et du bien-être pour toi et pour tous ceux que tu aimes.",
+    w3h:"Réussite",w3p:"Que chaque objectif que tu te fixes devienne quelque chose de merveilleux.",
+    w4h:"Paix",w4p:"Un cœur calme, une maison paisible et des moments à chérir.",
+    t3:"Fais un vœu 🎂",tap:"Touche le gâteau",foot:"Fait avec amour 💗 pour Azza Bourogaa<br>Barcha barcha mabrouk 3amti !",
+    title:"Joyeux anniversaire Azza"},
+  en:{h1:"Happy <em>Birthday</em>",party:"Let's celebrate 🎉",scroll:"scroll down ↓",t1:"For the best Aunt ever 💖",
+    p1:"3amti Azza, today is all about you.",
+    p2:"Thank you for your smile, your kindness and the warmth you bring to our family everywhere you go. You make every moment lighter and every gathering happier.",
+    p3:"May this new year bring you health, peace, joy and everything your heart wishes for.",
+    t2:"My wishes for you",w1h:"Happiness",w1p:"A year full of laughter, beautiful surprises and happy days.",
+    w2h:"Health",w2p:"Strength and well-being for you and everyone you love.",
+    w3h:"Success",w3p:"May every goal you set turn into something wonderful.",
+    w4h:"Peace",w4p:"A calm heart, a peaceful home and moments to treasure.",
+    t3:"Make a wish 🎂",tap:"Tap the cake",foot:"Made with love 💗 for Azza Bourogaa<br>Barcha barcha mabrouk 3amti!",
+    title:"Happy Birthday Azza"}
+};
+let lang="fr";
+function setLang(l){
+  lang=l; mi=0;
+  document.documentElement.lang=l;
+  document.title=I18N[l].title;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.innerHTML=I18N[l][el.dataset.i18n]; });
+  document.getElementById("langFr").setAttribute("aria-pressed", String(l==="fr"));
+  document.getElementById("langEn").setAttribute("aria-pressed", String(l==="en"));
+}
+document.getElementById("langFr").addEventListener("click",()=>setLang("fr"));
+document.getElementById("langEn").addEventListener("click",()=>setLang("en"));
 </script>
 </body>
 </html>
