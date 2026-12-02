@@ -60,6 +60,10 @@
 
   .cake{font-size:clamp(70px,18vw,110px);cursor:pointer;display:inline-block;transition:transform .2s;user-select:none}
   .cake:active{transform:scale(.9)}
+  .cake.pulse{animation:cakePulse 1.6s ease-in-out infinite}
+  @keyframes cakePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .wish-btn{display:block;margin:18px auto 0}
+  @media (prefers-reduced-motion:reduce){.cake.pulse{animation:none}}
   #cakeMsg{margin-top:14px;min-height:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--rose)}
 
   footer{padding:50px 20px 70px;text-align:center;font-size:14px;opacity:.7}
@@ -120,8 +124,9 @@
 
   <section class="reveal">
     <h2 class="title" data-i18n="t3">Fais un vœu 🎂</h2>
-    <div class="cake" id="cake">🎂</div>
-    <div id="cakeMsg" data-i18n="tap">Touche le gâteau</div>
+    <div class="cake pulse" id="cake" role="button" tabindex="0" aria-label="Gâteau">🎂</div>
+    <div id="cakeMsg" data-i18n="tap">👆 Touche le gâteau ou appuie sur le bouton pour faire ton vœu</div>
+    <button class="btn wish-btn" id="blowBtn" type="button" data-i18n="blow">Souffler la bougie 🕯️</button>
   </section>
 
   <footer data-i18n="foot">Fait avec amour 💗 pour Azza Bourogaa<br>Barcha barcha mabrouk 3amti !</footer>
@@ -181,9 +186,23 @@ const MSGS={
   en:["Make a wish... 🌟","Blow! 🌬️","Wish granted! 💖","Barcha barcha mabrouk 3amti! 🎉","May all your dreams come true ✨","Love you 3amti Azza 🌹"]
 };
 let mi=0;
-document.getElementById("cake").addEventListener("click",e=>{
+function makeWish(x,y){
+  document.getElementById("cake").classList.remove("pulse");
   document.getElementById("cakeMsg").textContent=MSGS[lang][mi++%MSGS[lang].length];
-  burst(90,e.clientX,e.clientY);
+  burst(90,x,y);
+}
+const cakeEl=document.getElementById("cake");
+cakeEl.addEventListener("click",e=>makeWish(e.clientX,e.clientY));
+cakeEl.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    const r=cakeEl.getBoundingClientRect();
+    makeWish(r.left+r.width/2,r.top+r.height/2);
+  }
+});
+document.getElementById("blowBtn").addEventListener("click",e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  makeWish(r.left+r.width/2,r.top+r.height/2);
 });
 
 /* ---------------- scroll reveal ---------------- */
@@ -205,7 +224,7 @@ const I18N={
     w2h:"Santé",w2p:"De la force et du bien-être pour toi et pour tous ceux que tu aimes.",
     w3h:"Réussite",w3p:"Que chaque objectif que tu te fixes devienne quelque chose de merveilleux.",
     w4h:"Paix",w4p:"Un cœur calme, une maison paisible et des moments à chérir.",
-    t3:"Fais un vœu 🎂",tap:"Touche le gâteau",foot:"Fait avec amour 💗 pour Azza Bourogaa<br>Barcha barcha mabrouk 3amti !",
+    t3:"Fais un vœu 🎂",tap:"👆 Touche le gâteau ou appuie sur le bouton pour faire ton vœu",blow:"Souffler la bougie 🕯️",foot:"Fait avec amour 💗 pour Azza Bourogaa<br>Barcha barcha mabrouk 3amti !",
     title:"Joyeux anniversaire Azza"},
   en:{h1:"Happy <em>Birthday</em>",party:"Let's celebrate 🎉",scroll:"scroll down ↓",t1:"For the best Aunt ever 💖",
     p1:"3amti Azza, today is all about you.",
@@ -215,7 +234,7 @@ const I18N={
     w2h:"Health",w2p:"Strength and well-being for you and everyone you love.",
     w3h:"Success",w3p:"May every goal you set turn into something wonderful.",
     w4h:"Peace",w4p:"A calm heart, a peaceful home and moments to treasure.",
-    t3:"Make a wish 🎂",tap:"Tap the cake",foot:"Made with love 💗 for Azza Bourogaa<br>Barcha barcha mabrouk 3amti!",
+    t3:"Make a wish 🎂",tap:"👆 Tap the cake or press the button to make your wish",blow:"Blow out the candle 🕯️",foot:"Made with love 💗 for Azza Bourogaa<br>Barcha barcha mabrouk 3amti!",
     title:"Happy Birthday Azza"}
 };
 let lang="fr";
